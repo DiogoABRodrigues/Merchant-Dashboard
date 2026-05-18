@@ -8,6 +8,12 @@ import { MapPin, Phone, Package } from 'lucide-react'
 import { deactivateStore } from '@/lib/actions/stores'
 import { EditStoreButton } from './edit-store-button'
 import Link from 'next/link'
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel,
+  AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader,
+  AlertDialogTitle, AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
 
 interface StoreCardProps {
   store: Store
@@ -43,11 +49,29 @@ export function StoreCard({ store }: StoreCardProps) {
         </Button>
         <EditStoreButton store={store} />
         {store.is_active && (
-          <form action={deactivateStore.bind(null, store.id)}>
-            <Button variant="ghost" size="sm" type="submit" className="text-destructive hover:text-destructive">
-              Desativar
-            </Button>
-          </form>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
+                Desativar
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Desativar loja</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Tens a certeza que queres desativar <strong>{store.name}</strong>?
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <form action={deactivateStore.bind(null, store.id)}>
+                  <AlertDialogAction type="submit" className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                    Desativar
+                  </AlertDialogAction>
+                </form>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         )}
       </CardFooter>
     </Card>

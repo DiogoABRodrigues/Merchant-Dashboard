@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist } from 'next/font/google'
 import './globals.css'
-import { Toaster } from '@/components/ui/sonner'
+import { Toaster } from 'sonner'
 
 const geist = Geist({ subsets: ['latin'] })
 
@@ -19,7 +19,7 @@ export default function RootLayout({
     <html lang="pt">
       <body className={geist.className}>
         {children}
-        <Toaster />
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   )

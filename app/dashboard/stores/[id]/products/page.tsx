@@ -1,7 +1,61 @@
-export default function ProductsPage() {
+import { createClient } from '@/lib/supabase/server'
+import { notFound } from 'next/navigation'
+import { ProductList } from '@/components/dashboard/product-list'
+import { CreateProductButton } from '@/components/dashboard/create-product-button'
+import { ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+
+export default async function ProductsPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  const supabase = await createClient()
+
+  const { data: store } = await supabase
+    .from('stores')
+    .select('*')
+    .eq('id', id)
+    .single()
+
+  if (!store) notFound()
+
+  const { data: products } = await supabase
+    .from('products')
+    .select('*')
+    .eq('store_id', id)
+    .order('created_at', { ascending: false })
+
   return (
-    <div>
-      <h1>Produtos</h1>
+    <div className="space-y-6">
+      <div className="flex items-center gap-4">
+        <Button variant="ghost" size="sm" asChild>
+          <Link href="/dashboard/stores">
+            <ArrowLeft className="h-4 w-4 mr-1" />
+            Lojas
+          </Link>
+        </Button>
+      </div>
+
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-semibold">{store.name}</h1>
+            <Badge variant={store.is_active ? 'default' : 'secondary'}>
+              {store.is_active ? 'Ativa' : 'Inativa'}
+            </Badge>
+          </div>
+          <p className="text-muted-foreground text-sm mt-1">
+            {products?.length ?? 0} produto{(products?.length ?? 0) !== 1 ? 's' : ''}
+          </p>
+        </div>
+        <CreateProductButton storeId={id} />
+      </div>
+
+      <ProductList products={products ?? []} storeId={id} />
     </div>
   )
 }

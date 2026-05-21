@@ -18,7 +18,7 @@ export function CreateProductButton({ storeId }: CreateProductButtonProps) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button>
+        <Button className="shrink-0">
           <Plus className="h-4 w-4 mr-2" />
           Novo produto
         </Button>

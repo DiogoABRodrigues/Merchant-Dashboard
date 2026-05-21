@@ -2,17 +2,22 @@ import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import { ProductList } from '@/components/dashboard/product-list'
 import { CreateProductButton } from '@/components/dashboard/create-product-button'
+import { ProductFilters } from '@/components/dashboard/product-filters'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { Suspense } from 'react'
 
 export default async function ProductsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ availability?: string; q?: string }>
 }) {
   const { id } = await params
+  const { availability, q } = await searchParams
   const supabase = await createClient()
 
   const { data: store } = await supabase
@@ -23,11 +28,18 @@ export default async function ProductsPage({
 
   if (!store) notFound()
 
-  const { data: products } = await supabase
+  let query = supabase
     .from('products')
     .select('*')
     .eq('store_id', id)
     .order('created_at', { ascending: false })
+
+  if (availability === 'available') query = query.eq('is_available', true)
+  else if (availability === 'unavailable') query = query.eq('is_available', false)
+
+  if (q) query = query.ilike('name', `%${q}%`)
+
+  const { data: products } = await query
 
   return (
     <div className="space-y-6">
@@ -54,6 +66,10 @@ export default async function ProductsPage({
         </div>
         <CreateProductButton storeId={id} />
       </div>
+
+      <Suspense>
+        <ProductFilters />
+      </Suspense>
 
       <ProductList products={products ?? []} storeId={id} />
     </div>

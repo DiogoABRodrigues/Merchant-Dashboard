@@ -1,13 +1,25 @@
 import { createClient } from '@/lib/supabase/server'
 import { StoreList } from '@/components/dashboard/store-list'
 import { CreateStoreButton } from '@/components/dashboard/create-store-button'
+import { StoreFilters } from '@/components/dashboard/store-filters'
+import { Suspense } from 'react'
 
-export default async function StoresPage() {
+interface StoresPageProps {
+  searchParams: Promise<{ status?: string; q?: string }>
+}
+
+export default async function StoresPage({ searchParams }: StoresPageProps) {
+  const { status, q } = await searchParams
   const supabase = await createClient()
-  const { data: stores } = await supabase
-    .from('stores')
-    .select('*')
-    .order('created_at', { ascending: false })
+
+  let query = supabase.from('stores').select('*').order('created_at', { ascending: false })
+
+  if (status === 'active') query = query.eq('is_active', true)
+  else if (status === 'inactive') query = query.eq('is_active', false)
+
+  if (q) query = query.ilike('name', `%${q}%`)
+
+  const { data: stores } = await query
 
   return (
     <div className="space-y-6">
@@ -20,6 +32,11 @@ export default async function StoresPage() {
         </div>
         <CreateStoreButton />
       </div>
+
+      <Suspense>
+        <StoreFilters />
+      </Suspense>
+
       <StoreList stores={stores ?? []} />
     </div>
   )

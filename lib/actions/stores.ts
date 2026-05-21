@@ -90,3 +90,12 @@ export async function deactivateStore(id: string) {
 
   revalidatePath('/dashboard/stores')
 }
+export async function activateStore(id: string) {
+  const supabase = await createClient()
+  await supabase
+    .from('stores')
+    .update({ is_active: true })
+    .eq('id', id)
+
+  revalidatePath('/dashboard/stores')
+}

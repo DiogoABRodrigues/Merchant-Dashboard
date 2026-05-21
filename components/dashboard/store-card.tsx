@@ -5,7 +5,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { MapPin, Phone, Package } from 'lucide-react'
-import { deactivateStore } from '@/lib/actions/stores'
+import { deactivateStore, activateStore } from '@/lib/actions/stores'
 import { EditStoreButton } from './edit-store-button'
 import Link from 'next/link'
 import {
@@ -48,31 +48,48 @@ export function StoreCard({ store }: StoreCardProps) {
           </Link>
         </Button>
         <EditStoreButton store={store} />
-        {store.is_active && (
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            {store.is_active ? (
               <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
                 Desativar
               </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Desativar loja</AlertDialogTitle>
-                <AlertDialogDescription>
-                  Tens a certeza que queres desativar <strong>{store.name}</strong>?
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            ) : (
+              <Button variant="ghost" size="sm" className="text-green-600 hover:text-green-700">
+                Ativar
+              </Button>
+            )}
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>
+                {store.is_active ? 'Desativar loja' : 'Ativar loja'}
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                {store.is_active
+                  ? <>Tens a certeza que queres desativar <strong>{store.name}</strong>?</>
+                  : <>Tens a certeza que queres ativar <strong>{store.name}</strong>?</>
+                }
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              {store.is_active ? (
                 <form action={deactivateStore.bind(null, store.id)}>
                   <AlertDialogAction type="submit" className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
                     Desativar
                   </AlertDialogAction>
                 </form>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        )}
+              ) : (
+                <form action={activateStore.bind(null, store.id)}>
+                  <AlertDialogAction type="submit">
+                    Ativar
+                  </AlertDialogAction>
+                </form>
+              )}
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </CardFooter>
     </Card>
   )

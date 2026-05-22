@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { type StoreState } from '@/lib/actions/stores'
 import { type Store } from '@/lib/types'
+import { ToastHandler } from '@/components/dashboard/toast-handler'
 
 const TIMEZONES = [
   { value: 'Europe/Lisbon', label: 'Lisboa (UTC+0/+1)' },
@@ -33,6 +34,11 @@ export function StoreForm({ action, store, onSuccess }: StoreFormProps) {
 
   return (
     <form action={formAction} className="space-y-4">
+      <ToastHandler
+        success={state.success}
+        error={state.error}
+        successMessage={store ? 'Loja atualizada com sucesso!' : 'Loja criada com sucesso!'}
+      />
       {state.error && (
         <div className="rounded-md bg-destructive/10 border border-destructive/20 px-4 py-3 text-sm text-destructive">
           {state.error}

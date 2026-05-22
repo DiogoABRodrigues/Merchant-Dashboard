@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { type ProductState } from '@/lib/actions/products'
 import { type Product } from '@/lib/types'
+import { ToastHandler } from '@/components/dashboard/toast-handler'
 
 interface ProductFormProps {
   action: (prevState: ProductState, formData: FormData) => Promise<ProductState>
@@ -24,6 +25,11 @@ export function ProductForm({ action, product, onSuccess }: ProductFormProps) {
 
   return (
     <form action={formAction} className="space-y-4">
+      <ToastHandler
+        success={state.success}
+        error={state.error}
+        successMessage={product ? 'Produto atualizado com sucesso!' : 'Produto criado com sucesso!'}
+      />
       {state.error && (
         <div className="rounded-md bg-destructive/10 border border-destructive/20 px-4 py-3 text-sm text-destructive">
           {state.error}

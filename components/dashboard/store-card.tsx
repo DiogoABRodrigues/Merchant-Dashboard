@@ -75,13 +75,13 @@ export function StoreCard({ store }: StoreCardProps) {
             <AlertDialogFooter className="flex-row justify-end gap-2">
               <AlertDialogCancel>Cancelar</AlertDialogCancel>
               {store.is_active ? (
-                <form action={deactivateStore.bind(null, store.id)}>
+                <form action={async () => { await deactivateStore(store.id) }}>
                   <AlertDialogAction type="submit" className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
                     Desativar
                   </AlertDialogAction>
                 </form>
               ) : (
-                <form action={activateStore.bind(null, store.id)}>
+                <form action={async () => { await activateStore(store.id) }}>
                   <AlertDialogAction type="submit">
                     Ativar
                   </AlertDialogAction>

@@ -29,8 +29,8 @@ interface ProductCardProps {
 export function ProductCard({ product, storeId }: ProductCardProps) {
   const [open, setOpen] = useState(false)
   const updateAction = updateProduct.bind(null, product.id, storeId)
-  const toggleAction = toggleProductAvailability.bind(null, product.id, storeId, product.is_available)
-  const deleteAction = deleteProduct.bind(null, product.id, storeId)
+  const toggleAction = async () => { await toggleProductAvailability(product.id, storeId, product.is_available) }
+  const deleteAction = async () => { await deleteProduct(product.id, storeId) }
 
   return (
     <Card>

@@ -32,7 +32,7 @@ export default async function ProductsPage({
     .from('products')
     .select('*')
     .eq('store_id', id)
-    .order('created_at', { ascending: false })
+    .order('name', { ascending: true })
 
   if (availability === 'available') query = query.eq('is_available', true)
   else if (availability === 'unavailable') query = query.eq('is_available', false)

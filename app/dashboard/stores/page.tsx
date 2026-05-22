@@ -12,7 +12,7 @@ export default async function StoresPage({ searchParams }: StoresPageProps) {
   const { status, q } = await searchParams
   const supabase = await createClient()
 
-  let query = supabase.from('stores').select('*').order('created_at', { ascending: false })
+  let query = supabase.from('stores').select('*').order('name', { ascending: true })
 
   if (status === 'active') query = query.eq('is_active', true)
   else if (status === 'inactive') query = query.eq('is_active', false)

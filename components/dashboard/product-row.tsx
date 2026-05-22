@@ -28,8 +28,8 @@ interface ProductRowProps {
 export function ProductRow({ product, storeId }: ProductRowProps) {
   const [open, setOpen] = useState(false)
   const updateAction = updateProduct.bind(null, product.id, storeId)
-  const toggleAction = toggleProductAvailability.bind(null, product.id, storeId, product.is_available)
-  const deleteAction = deleteProduct.bind(null, product.id, storeId)
+  const toggleAction = async () => { await toggleProductAvailability(product.id, storeId, product.is_available) }
+  const deleteAction = async () => { await deleteProduct(product.id, storeId) }
 
   return (
     <tr className="border-b last:border-0 hover:bg-muted/30 transition-colors">

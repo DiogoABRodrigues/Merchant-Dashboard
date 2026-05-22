@@ -68,21 +68,29 @@ export async function updateProduct(
   return { success: true }
 }
 
-export async function deleteProduct(id: string, storeId: string) {
+export async function deleteProduct(id: string, storeId: string): Promise<ProductState> {
   const supabase = await createClient()
-  await supabase.from('products').delete().eq('id', id)
+  const { error } = await supabase.from('products').delete().eq('id', id)
+
+  if (error) return { error: 'Erro ao eliminar produto. Tenta novamente.' }
+
   revalidatePath(`/dashboard/stores/${storeId}/products`)
+  return { success: true }
 }
 
 export async function toggleProductAvailability(
   id: string,
   storeId: string,
   isAvailable: boolean
-) {
+): Promise<ProductState> {
   const supabase = await createClient()
-  await supabase
+  const { error } = await supabase
     .from('products')
     .update({ is_available: !isAvailable })
     .eq('id', id)
+
+  if (error) return { error: 'Erro ao atualizar disponibilidade. Tenta novamente.' }
+
   revalidatePath(`/dashboard/stores/${storeId}/products`)
+  return { success: true }
 }

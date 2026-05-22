@@ -81,21 +81,28 @@ export async function updateStore(
   return { success: true }
 }
 
-export async function deactivateStore(id: string) {
+export async function deactivateStore(id: string): Promise<StoreState> {
   const supabase = await createClient()
-  await supabase
+  const { error } = await supabase
     .from('stores')
     .update({ is_active: false })
     .eq('id', id)
 
+  if (error) return { error: 'Erro ao desativar loja. Tenta novamente.' }
+
   revalidatePath('/dashboard/stores')
+  return { success: true }
 }
-export async function activateStore(id: string) {
+
+export async function activateStore(id: string): Promise<StoreState> {
   const supabase = await createClient()
-  await supabase
+  const { error } = await supabase
     .from('stores')
     .update({ is_active: true })
     .eq('id', id)
 
+  if (error) return { error: 'Erro ao ativar loja. Tenta novamente.' }
+
   revalidatePath('/dashboard/stores')
+  return { success: true }
 }

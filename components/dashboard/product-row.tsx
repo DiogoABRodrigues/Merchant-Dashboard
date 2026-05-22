@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Pencil, Trash2 } from 'lucide-react'
 import { deleteProduct, toggleProductAvailability, updateProduct } from '@/lib/actions/products'
+import { toast } from 'sonner'
 import { ProductForm } from './product-form'
 import {
   AlertDialog,
@@ -28,8 +29,15 @@ interface ProductRowProps {
 export function ProductRow({ product, storeId }: ProductRowProps) {
   const [open, setOpen] = useState(false)
   const updateAction = updateProduct.bind(null, product.id, storeId)
-  const toggleAction = async () => { await toggleProductAvailability(product.id, storeId, product.is_available) }
-  const deleteAction = async () => { await deleteProduct(product.id, storeId) }
+  const toggleAction = async () => {
+    const result = await toggleProductAvailability(product.id, storeId, product.is_available)
+    if (result.error) toast.error(result.error)
+  }
+  const deleteAction = async () => {
+    const result = await deleteProduct(product.id, storeId)
+    if (result.success) toast.success('Produto removido com sucesso!')
+    if (result.error) toast.error(result.error)
+  }
 
   return (
     <tr className="border-b last:border-0 hover:bg-muted/30 transition-colors">

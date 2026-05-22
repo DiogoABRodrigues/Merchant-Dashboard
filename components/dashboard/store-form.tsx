@@ -1,13 +1,13 @@
 'use client'
 
 import { useActionState } from 'react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { type StoreState } from '@/lib/actions/stores'
 import { type Store } from '@/lib/types'
-import { ToastHandler } from '@/components/dashboard/toast-handler'
 
 const TIMEZONES = [
   { value: 'Europe/Lisbon', label: 'Lisboa (UTC+0/+1)' },
@@ -28,17 +28,16 @@ const initialState: StoreState = {}
 export function StoreForm({ action, store, onSuccess }: StoreFormProps) {
   const [state, formAction, isPending] = useActionState(async (prev: StoreState, formData: FormData) => {
     const result = await action(prev, formData)
-    if (result.success) onSuccess?.()
+    if (result.success) {
+      toast.success(store ? 'Loja atualizada com sucesso!' : 'Loja criada com sucesso!')
+      onSuccess?.()
+    }
+    if (result.error) toast.error(result.error)
     return result
   }, initialState)
 
   return (
     <form action={formAction} className="space-y-4">
-      <ToastHandler
-        success={state.success}
-        error={state.error}
-        successMessage={store ? 'Loja atualizada com sucesso!' : 'Loja criada com sucesso!'}
-      />
       {state.error && (
         <div className="rounded-md bg-destructive/10 border border-destructive/20 px-4 py-3 text-sm text-destructive">
           {state.error}

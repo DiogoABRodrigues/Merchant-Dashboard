@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { MapPin, Phone, Package } from 'lucide-react'
 import { deactivateStore, activateStore } from '@/lib/actions/stores'
+import { toast } from 'sonner'
 import { EditStoreButton } from './edit-store-button'
 import Link from 'next/link'
 import {
@@ -75,13 +76,21 @@ export function StoreCard({ store }: StoreCardProps) {
             <AlertDialogFooter className="flex-row justify-end gap-2">
               <AlertDialogCancel>Cancelar</AlertDialogCancel>
               {store.is_active ? (
-                <form action={async () => { await deactivateStore(store.id) }}>
+                <form action={async () => {
+                  const result = await deactivateStore(store.id)
+                  if (result.success) toast.success('Loja desativada com sucesso!')
+                  if (result.error) toast.error(result.error)
+                }}>
                   <AlertDialogAction type="submit" className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
                     Desativar
                   </AlertDialogAction>
                 </form>
               ) : (
-                <form action={async () => { await activateStore(store.id) }}>
+                <form action={async () => {
+                  const result = await activateStore(store.id)
+                  if (result.success) toast.success('Loja ativada com sucesso!')
+                  if (result.error) toast.error(result.error)
+                }}>
                   <AlertDialogAction type="submit">
                     Ativar
                   </AlertDialogAction>

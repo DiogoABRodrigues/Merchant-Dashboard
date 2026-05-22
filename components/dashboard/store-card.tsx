@@ -72,7 +72,7 @@ export function StoreCard({ store }: StoreCardProps) {
                 }
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <AlertDialogFooter>
+            <AlertDialogFooter className="flex-row justify-end gap-2">
               <AlertDialogCancel>Cancelar</AlertDialogCancel>
               {store.is_active ? (
                 <form action={deactivateStore.bind(null, store.id)}>

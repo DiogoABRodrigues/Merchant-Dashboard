@@ -85,7 +85,7 @@ export function ProductRow({ product, storeId }: ProductRowProps) {
                   Tens a certeza que queres remover <strong>{product.name}</strong>? Esta ação não pode ser desfeita.
                 </AlertDialogDescription>
               </AlertDialogHeader>
-              <AlertDialogFooter>
+              <AlertDialogFooter className="flex-row justify-end gap-2">
                 <AlertDialogCancel>Cancelar</AlertDialogCancel>
                 <form action={deleteAction}>
                   <AlertDialogAction type="submit" className="bg-destructive text-destructive-foreground hover:bg-destructive/90">

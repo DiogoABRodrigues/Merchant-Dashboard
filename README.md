@@ -50,19 +50,16 @@ Dashboard para gestão de lojas e produtos numa plataforma de entrega de comida 
    npx supabase link
    ```
 
-5. Aplica as migrations:
+5. Aplica as migrations e seed data:
    ```bash
    npx supabase db reset --linked
    ```
-
-6. Cria os utilizadores de demo em `/auth/signup`:
+   Este comando aplica todas as migrations por ordem, incluindo o seed com 3 merchants, 5 lojas e 16 produtos de demonstração. Os utilizadores de demo ficam disponíveis automaticamente:
    - `joao@demo.com` / `Demo1234!`
    - `maria@demo.com` / `Demo1234!`
    - `carlos@demo.com` / `Demo1234!`
 
-7. Insere os dados de seed no **Supabase → SQL Editor** - copia e corre o conteúdo de `supabase/seed.sql`.
-
-8. Inicia o servidor:
+6. Inicia o servidor:
    ```bash
    npm run dev
    ```
@@ -91,6 +88,7 @@ O uso de `revalidatePath` nas Server Actions em vez de client-side state managem
 - Stores são desativadas com soft delete (`is_active = false`) para preservar histórico
 - Produtos têm toggle de disponibilidade independente da store
 - Validação com Zod tanto no cliente (feedback imediato) como no servidor (segurança)
+- As validações de telefone (`+351XXXXXXXXX`) e código postal (`XXXX-XXX`) seguem o formato português, adequado ao contexto do seed data e do mercado-alvo
 
 ---
 
@@ -140,19 +138,16 @@ Dashboard for managing stores and products on a multi-store food delivery platfo
    npx supabase link
    ```
 
-5. Apply migrations:
+5. Apply migrations and seed data:
    ```bash
    npx supabase db reset --linked
    ```
-
-6. Create demo users at `/auth/signup`:
+   This command applies all migrations in order, including the seed with 3 merchants, 5 stores and 16 demo products. Demo users are available immediately:
    - `joao@demo.com` / `Demo1234!`
    - `maria@demo.com` / `Demo1234!`
    - `carlos@demo.com` / `Demo1234!`
 
-7. Insert seed data via **Supabase → SQL Editor** - copy and run the contents of `supabase/seed.sql`.
-
-8. Start the development server:
+6. Start the development server:
    ```bash
    npm run dev
    ```
@@ -181,3 +176,4 @@ Using `revalidatePath` in Server Actions instead of client-side state management
 - Stores are deactivated via soft delete (`is_active = false`) to preserve history
 - Products have an availability toggle independent of the store status
 - Validation with Zod on both client (immediate feedback) and server (security)
+- Phone (`+351XXXXXXXXX`) and zip code (`XXXX-XXX`) validations follow Portuguese formats, consistent with the seed data and target market
